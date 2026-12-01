@@ -1,0 +1,27 @@
+1
+00:00:01,000 --> 00:00:27,424
+Quartus Prime Lite a la izquierda; Gowin a la derecha. Vamos del proyecto vacío al archivo de programación, con los mismos cuatro flip flops. Creamos la carpeta y usamos ff top 555 como entidad superior. En Quartus elegimos Cyclone cuatro, modelo EP4CE6E22C8. En Gowin seleccionamos el dispositivo de la Tang Nano nueve K, versión C. Incorporamos las fuentes y terminamos el asistente.
+
+2
+00:00:34,500 --> 00:00:51,972
+Creamos el archivo Verilog del flip flop D y lo guardamos dentro del proyecto. El código usa asignaciones no bloqueantes y reset asíncrono. SR, D y T responden a la subida del reloj; JK responde a la bajada. El módulo superior conecta las entradas compartidas.
+
+3
+00:00:55,500 --> 00:01:19,479
+Ahora asignamos las conexiones físicas. Quartus aplica el archivo Tcl y permite revisarlas en Pin Planner. Gowin usa las restricciones CST y FloorPlanner. Cada placa necesita su propio mapa: el reloj externo llega al pin ochenta y tres en Cyclone y al treinta y cinco en Tang. Revisamos todas las entradas, las ocho salidas y sus estándares de tres punto tres volts.
+
+4
+00:01:22,000 --> 00:01:36,981
+Ejecutamos la compilación completa en ambos entornos. Las esperas están condensadas: esto compara el proceso, no la velocidad. Ambos terminaron sin errores. Las advertencias de reloj y timing quedan pendientes de resolver antes de la prueba física.
+
+5
+00:01:39,500 --> 00:01:58,580
+Abrimos los visores RTL. Primero aparece el módulo superior con los cuatro bloques. Después expandimos D y JK para ver los registros, las conexiones y los multiplexores que implementan su comportamiento. La presentación cambia entre herramientas, pero podemos seguir la misma lógica en los dos diseños.
+
+6
+00:02:03,000 --> 00:02:27,120
+Ahora, Questa a la izquierda y EDA Playground con Icarus Verilog a la derecha. Ejecutamos Run y abrimos las ondas en EPWave. Ambas versiones superan veintisiete comprobaciones, sin errores. D copia y T alterna al subir el reloj; JK cambia al bajar. Con S y R en uno, este SR fuerza ambas salidas a cero. El reset actúa sin esperar un flanco.
+
+7
+00:02:34,500 --> 00:02:51,479
+Terminamos en los programadores. Quartus tiene cargado el archivo SOF en modo JTAG; Gowin, el archivo FS para programación de SRAM. Los archivos ya están generados. Nos detenemos aquí: no hay tarjetas conectadas y no se ejecuta la programación física.

@@ -1,0 +1,31 @@
+#      0 ms  CLK=0 RST=0 S/J=0 R/K=0 D/T=0 | SR xx  D xx  T xx  JK xx
+#    400 ms  CLK=0 RST=1 S/J=0 R/K=0 D/T=0 | SR 01  D 01  T 01  JK 01
+#   1200 ms  CLK=0 RST=0 S/J=0 R/K=0 D/T=0 | SR 01  D 01  T 01  JK 01
+#   1500 ms  CLK=1 RST=0 S/J=0 R/K=0 D/T=0 | SR 01  D 01  T 01  JK 01
+#   2250 ms  CLK=1 RST=0 S/J=1 R/K=0 D/T=1 | SR 01  D 01  T 01  JK 01
+#   3000 ms  CLK=0 RST=0 S/J=1 R/K=0 D/T=1 | SR 01  D 01  T 01  JK 10
+#   4500 ms  CLK=1 RST=0 S/J=1 R/K=0 D/T=1 | SR 10  D 10  T 10  JK 10
+#   5250 ms  CLK=1 RST=0 S/J=0 R/K=0 D/T=0 | SR 10  D 10  T 10  JK 10
+#   6000 ms  CLK=0 RST=0 S/J=0 R/K=0 D/T=0 | SR 10  D 10  T 10  JK 10
+#   7500 ms  CLK=1 RST=0 S/J=0 R/K=0 D/T=0 | SR 10  D 01  T 10  JK 10
+#   8250 ms  CLK=1 RST=0 S/J=0 R/K=1 D/T=1 | SR 10  D 01  T 10  JK 10
+#   9000 ms  CLK=0 RST=0 S/J=0 R/K=1 D/T=1 | SR 10  D 01  T 10  JK 01
+#  10500 ms  CLK=1 RST=0 S/J=0 R/K=1 D/T=1 | SR 01  D 10  T 01  JK 01
+#  11250 ms  CLK=1 RST=0 S/J=1 R/K=1 D/T=1 | SR 01  D 10  T 01  JK 01
+#  12000 ms  CLK=0 RST=0 S/J=1 R/K=1 D/T=1 | SR 01  D 10  T 01  JK 10
+#  13500 ms  CLK=1 RST=0 S/J=1 R/K=1 D/T=1 | SR 00  D 10  T 10  JK 10
+#  14250 ms  CLK=1 RST=0 S/J=1 R/K=1 D/T=0 | SR 00  D 10  T 10  JK 10
+#  15000 ms  CLK=0 RST=0 S/J=1 R/K=1 D/T=0 | SR 00  D 10  T 10  JK 01
+#  16500 ms  CLK=1 RST=0 S/J=1 R/K=1 D/T=0 | SR 00  D 01  T 10  JK 01
+#  17250 ms  CLK=1 RST=0 S/J=1 R/K=0 D/T=0 | SR 00  D 01  T 10  JK 01
+#  18000 ms  CLK=0 RST=0 S/J=1 R/K=0 D/T=0 | SR 00  D 01  T 10  JK 10
+#  19500 ms  CLK=1 RST=0 S/J=1 R/K=0 D/T=0 | SR 10  D 01  T 10  JK 10
+#  20250 ms  CLK=1 RST=1 S/J=1 R/K=0 D/T=0 | SR 01  D 01  T 01  JK 01
+#  21000 ms  CLK=0 RST=1 S/J=1 R/K=0 D/T=0 | SR 01  D 01  T 01  JK 01
+#  21750 ms  CLK=0 RST=0 S/J=1 R/K=0 D/T=0 | SR 01  D 01  T 01  JK 01
+#  22500 ms  CLK=1 RST=0 S/J=1 R/K=0 D/T=0 | SR 10  D 01  T 01  JK 01
+#  24000 ms  CLK=0 RST=0 S/J=1 R/K=0 D/T=0 | SR 10  D 01  T 01  JK 10
+# Revisiones: 27   Errores: 0
+# PASA: los cuatro flip-flops cumplen sus tablas
+
+transcript file ""; quit -sim; vlog -work work $P/05_mux_demux/mux4.v $P/05_mux_demux/demux4.v $P/05_mux_demux/tb_mux_demux.v; vsim -voptargs=+acc work.tb_mux_demux; do $P/05_mux_demux/questa_mux.do

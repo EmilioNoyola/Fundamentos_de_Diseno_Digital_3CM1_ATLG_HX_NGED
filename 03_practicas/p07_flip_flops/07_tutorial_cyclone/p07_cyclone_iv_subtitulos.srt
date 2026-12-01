@@ -1,0 +1,287 @@
+1
+00:00:00,594 --> 00:00:03,172
+Cuatro flip-flops una Cyclone IV y menos
+
+2
+00:00:03,172 --> 00:00:04,198
+de tres minutos
+
+3
+00:00:04,825 --> 00:00:06,573
+Vamos desde un proyecto vacío hasta el
+
+4
+00:00:06,573 --> 00:00:08,996
+archivo de programación sin conectar todavía
+
+5
+00:00:08,996 --> 00:00:09,734
+la tarjeta
+
+6
+00:00:11,594 --> 00:00:14,313
+En Quartus abre File New Project Wizard
+
+7
+00:00:14,940 --> 00:00:18,856
+Elige una carpeta vacía y escribe ff_top_555
+
+8
+00:00:18,856 --> 00:00:20,778
+como proyecto y módulo superior
+
+9
+00:00:21,412 --> 00:00:22,968
+Selecciona Empty project
+
+10
+00:00:23,602 --> 00:00:25,181
+Agrega las fuentes de apoyo
+
+11
+00:00:25,814 --> 00:00:27,861
+La familia es Cyclone IV E y el
+
+12
+00:00:27,861 --> 00:00:30,137
+dispositivo el que aparece en pantalla
+
+13
+00:00:30,781 --> 00:00:33,256
+Simulación Questa Altera Verilog
+
+14
+00:00:33,889 --> 00:00:35,070
+Termina con Finish
+
+15
+00:00:36,594 --> 00:00:38,464
+Crea un Verilog HDL File y guarda
+
+16
+00:00:38,464 --> 00:00:39,990
+el módulo D. Las salidas son output
+
+17
+00:00:39,990 --> 00:00:41,904
+reg el bloque always usa flanco de
+
+18
+00:00:41,904 --> 00:00:43,439
+subida y reset asíncrono
+
+19
+00:00:44,066 --> 00:00:46,143
+Las asignaciones llevan <=
+
+20
+00:00:46,777 --> 00:00:48,920
+SR y T también trabajan en subida
+
+21
+00:00:49,044 --> 00:00:51,387
+JK usa negedge flanco de bajada
+
+22
+00:00:52,020 --> 00:00:53,900
+El módulo superior conecta los cuatro al
+
+23
+00:00:53,900 --> 00:00:56,276
+reloj externo del quinientos cincuenta y cinco
+
+24
+00:00:58,094 --> 00:01:00,373
+Para los pines entra a Tools Tcl
+
+25
+00:01:00,373 --> 00:01:02,829
+Scripts selecciona pines_flipflops y pulsa
+
+26
+00:01:02,829 --> 00:01:03,268
+Run
+
+27
+00:01:03,907 --> 00:01:06,238
+El script configura 3.3 V
+
+28
+00:01:06,341 --> 00:01:08,144
+los pines libres como entradas de alta
+
+29
+00:01:08,144 --> 00:01:10,320
+impedancia y la memoria de configuración
+
+30
+00:01:10,954 --> 00:01:12,613
+Este es el mapa completo para la
+
+31
+00:01:12,613 --> 00:01:15,431
+RZ301 reloj en ochenta y tres
+
+32
+00:01:15,500 --> 00:01:18,210
+entradas en cincuenta cincuenta y dos cincuenta
+
+33
+00:01:18,210 --> 00:01:19,590
+y cuatro y cincuenta y ocho
+
+34
+00:01:20,223 --> 00:01:22,223
+Ocho salidas para los LEDs
+
+35
+00:01:22,856 --> 00:01:24,427
+El pin setenta y dos mantiene la
+
+36
+00:01:24,427 --> 00:01:25,652
+SDRAM deshabilitada
+
+37
+00:01:27,594 --> 00:01:28,930
+Pulsa Start Compilation
+
+38
+00:01:29,558 --> 00:01:32,234
+Quartus sintetiza coloca enruta y genera
+
+39
+00:01:32,234 --> 00:01:33,039
+el .sof
+
+40
+00:01:33,684 --> 00:01:36,715
+Verifica Successful 0 errores 8 registros
+
+41
+00:01:36,715 --> 00:01:37,851
+y 14 pines
+
+42
+00:01:38,484 --> 00:01:40,929
+Atención las advertencias de timing indican
+
+43
+00:01:40,929 --> 00:01:43,484
+que falta el archivo SDC esta compilación
+
+44
+00:01:43,484 --> 00:01:45,893
+todavía no valida la temporización física
+
+45
+00:01:46,527 --> 00:01:48,429
+Abre Pin Planner y compara Location con
+
+46
+00:01:48,429 --> 00:01:49,311
+Fitter Location
+
+47
+00:01:51,094 --> 00:01:53,857
+En Tools Netlist Viewers abre RTL Viewer
+
+48
+00:01:54,496 --> 00:01:56,675
+Aquí están los cuatro bloques sus entradas
+
+49
+00:01:56,675 --> 00:01:58,088
+compartidas y el reloj
+
+50
+00:01:58,721 --> 00:02:00,632
+Expande D para ver los registros
+
+51
+00:02:01,266 --> 00:02:03,754
+En JK la inversión del reloj corresponde
+
+52
+00:02:03,754 --> 00:02:04,869
+al flanco de bajada
+
+53
+00:02:06,594 --> 00:02:07,465
+Ahora Questa
+
+54
+00:02:08,093 --> 00:02:09,796
+El script compila las fuentes y los
+
+55
+00:02:09,796 --> 00:02:10,712
+bancos de prueba
+
+56
+00:02:11,345 --> 00:02:14,077
+Simulamos 25 segundos con un periodo de reloj
+
+57
+00:02:14,077 --> 00:02:15,114
+de tres segundos
+
+58
+00:02:15,748 --> 00:02:17,241
+En las ondas D copia y T
+
+59
+00:02:17,241 --> 00:02:19,650
+alterna en subida JK cambia en bajada
+
+60
+00:02:20,283 --> 00:02:21,898
+Con S y R en uno este
+
+61
+00:02:21,898 --> 00:02:24,100
+diseño fuerza ambas salidas del SR a
+
+62
+00:02:24,100 --> 00:02:24,595
+cero
+
+63
+00:02:25,228 --> 00:02:27,316
+El reset actúa sin esperar al reloj
+
+64
+00:02:27,949 --> 00:02:30,438
+La verificación termina con 27 revisiones
+
+65
+00:02:30,438 --> 00:02:31,409
+y 0 errores
+
+66
+00:02:33,094 --> 00:02:34,950
+Finalmente abre Programmer
+
+67
+00:02:35,577 --> 00:02:38,852
+Modo JTAG archivo ff_top_555
+
+68
+00:02:38,852 --> 00:02:41,227
+.sof y Program Configure marcado
+
+69
+00:02:41,861 --> 00:02:43,794
+Sin tarjeta aparece No Hardware
+
+70
+00:02:44,427 --> 00:02:46,570
+Aquí nos detenemos antes de Start
+
+71
+00:02:47,215 --> 00:02:49,170
+Ya tienes la compilación y la simulación
+
+72
+00:02:49,327 --> 00:02:51,084
+la prueba física queda pendiente
